@@ -1,8 +1,8 @@
 function Header({ platform, count }) {
     return (
-        <header class="header">
-            <h1 class="headerlogo">{platform}</h1>
-            <p class="headercount">{count}סדרות בקטלוג</p>
+        <header className="header">
+            <h1 className="headerlogo">{platform}</h1>
+            <p className="headercount">{count}סדרות בקטלוג</p>
         </header>
     );
 }
