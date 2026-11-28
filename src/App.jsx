@@ -6,6 +6,13 @@ import SeriesList from "./components/SeriesList.jsx";
 function App() {
   const [onlyRunning, setOnlyRunning] = useState(false);
   const [sortByYear, setSortByYear] = useState(false);
+  const [savedIds, setSavedIds] = useState([]);
+
+  const handleToggleSave = (id) => {
+    setSavedIds((prev) =>
+      prev.includes(id) ? prev.filter((itemId) => itemId !== id) : [...prev, id]
+    );
+  };
 
   const filteredSeries = onlyRunning
     ? series.filter((item) => !item.ended)
@@ -17,7 +24,11 @@ function App() {
 
   return (
     <>
-      <Header platform={platform} count={series.length} />
+      <Header
+        platform={platform}
+        count={series.length}
+        savedCount={savedIds.length}
+      />
 
       <main className="page">
         <div className="controls">
@@ -39,7 +50,11 @@ function App() {
         </div>
 
         <h2 className="page__title">הסדרות ({displayedSeries.length})</h2>
-        <SeriesList series={displayedSeries} />
+        <SeriesList
+          series={displayedSeries}
+          savedIds={savedIds}
+          onToggleSave={handleToggleSave}
+        />
       </main>
     </>
   );
