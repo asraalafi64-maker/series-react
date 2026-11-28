@@ -1,16 +1,19 @@
-# React + Vite
+# SeriesHub — קטלוג סדרות ב־React
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+אפליקציית React המציגה קטלוג סדרות עם עונות ופרקים, כרטיסי מידע, שמירת סדרות מועדפות, סינון לפי סדרות משודרות, מיון לפי שנת התחלה והצבעה לפרקים.
 
-Currently, two official plugins are available:
+## איך מריצים את הפרויקט
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
 
-## React Compiler
+## שאלות ותשובות
+1. בתקלה #3 הקונסול הראה שהמשתנה votes כן גדל. למה המסך לא השתנה, ומה useState עושה אחרת?
+משתנה רגיל (let votes) מתאפס בכל רינדור מחדש של הרכיב ואינו מודיע ל־React שהנתון השתנה ולכן ה־DOM לא מתעדכן. לעומת זאת, useState שומר את הערך בין רינדורים ומחזיר פונקציית עדכון שכאשר קוראים לה, React מתזמנת רינדור חדש של הרכיב ומציגה את הערך המעודכן על המסך.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+2. איזה key בחרתם ב־SeriesList, ולמה לא כדאי להשתמש במיקום של הסדרה במערך (index)?
+בחרתי ב־item.id מכיוון שהוא מזהה ייחודי וקבוע שמקושר לסדרה המסוימת ולא תלוי במיקום שלה. שימוש ב־index כ־key עלול לגרום לכך ש־React תצמיד state של רכיב לסדרה הלא נכונה כאשר הרשימה מסוננת או ממוינת והמיקומים של הכרטיסים משתנים.
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+3. בחלק C3 — למה מיינתם עותק, ומה היה קורה למערך series אם הייתם ממיינים אותו עצמו?
+המתודה sort משנה את המערך במקום (in-place) ומחליפה את סדר האיברים שלו ישירות. מיון ישיר של series היה משנה את המערך המקורי לצמיתות ומשבש את הסדר ההתחלתי של הקטלוג, ולכן יצרתי עותק ([...filteredSeries]) לפני המיון.
